@@ -17,7 +17,7 @@
 * Some operations requires some pre-processing (e.g., Cipher.update() requires init() with proper key etc.). This preparation is done in separate command and is not included into measurement.
 
 ### Results produced 
-* Note: for fixed combination of algorithm, key lengths...
+* Note: information below is always for fixed combination of algorithm, key length etc....
 * Some operations are independent of input data length (e.g., AESKey.setKey()) - presented result is average, min and max value **[AMM]**. 
   * Example (for given key length): AESKey.setKey() takes AVG: 16ms, MIN: 15ms, MAX: 17ms
 * Alternatively, histogram of measured values is produced for operations with high deviations of values from the average (e.g., KeyPair.genKeyPair() for RSA) **[HIST]**. 
