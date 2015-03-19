@@ -18,7 +18,7 @@
 * Alternatively, histogram of measured values is produced for operations with high deviations of values from the average (e.g., KeyPair.genKeyPair() for RSA) **[HIST]**. 
   * _Example: ALG_RSA - KeyPair.genKeyPair():_  ![](http://www.fi.muni.cz/~xsvenda/picts/ALG_RSA_CRT%20LENGTH_RSA_1024.png)
 * Some operations are dependent on input data length (e.g., Cipher.doFinal()) - presented result is graph with X-axis being data length and Y being time required (on single operation) **[GDD]**. For operations with short underlying blocks (e.g., AES), data lengths tested are 0-256 bytes **[GDD256]**, for operations with bigger underlying blocks 0-512B **[GDD512]**.
-  * _Example: ALG_DES Cipher.doFinal():_ ![](http://www.fi.muni.cz/~xsvenda/picts/TYPE_DES%20LENGTH_DES ALG_DES_ECB_ISO9797_M2.png)
+  * _Example: ALG_DES Cipher.doFinal():_ ![](http://www.fi.muni.cz/~xsvenda/picts/TYPE_DES%20LENGTH_DES ALG_DES_MAC8_ISO9797_M2.png)
 * There is overhead associated with making call to measured method (e.g., calling update() once over 256B will take shorter then calling update() four times over 64B parts - common situation when computing MAC over data stored in different arrays). This overhead can significantly impact speed of whole operation. Graph figure is produced with varying number of method calls necessary to process given input data length (for this test, length is fixed at 256B). TEST_SETTINGS.numRepeatSubOperation defines number of measured method invocations necessary to process this fixed amount of data. X-axis shows number of invocations. Y-axis show time required to process 256B (length of data for single operation is 256B / TEST_SETTINGS.numRepeatSubOperation). []
 
 ## Key classes (AESKey, DESKey...)
