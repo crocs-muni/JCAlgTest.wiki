@@ -46,4 +46,4 @@
 * **Tests:** SINGLE_METHOD
 * **Result:** HIST
 
-TODO: add all remaining classes
+TODO: add all remaining classes with scope at least similar to http://www.fi.muni.cz/~xsvenda/jcsupport.html
