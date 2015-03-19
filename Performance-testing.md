@@ -1,5 +1,10 @@
 # Performance testing 
 
+### Goals:
+* Provide precise measures of operations executed on-card (user can select card according to his performance needs)
+* Provide easy way how to upload measured performance profile to our server and get similarity metric to other profiles already in database
+* 
+
 ### General principles:
 * Operations are performed over RAM-allocated arrays (unless specifically targeted to EEPROM)
 * Time measured on PC side - therefore communication costs also included. Can be mitigated either by enough repetitions of measured operation (so communication cost is negligible) or two runs with separate number of repetitions are used and subtracted for time computations
