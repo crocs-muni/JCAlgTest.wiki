@@ -1,4 +1,4 @@
-# Performance testing of on-card operations
+# Performance testing 
 
 ### General principles:
 * Operations are performed over RAM-allocated arrays (unless specifically targeted to EEPROM)
