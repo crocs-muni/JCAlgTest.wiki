@@ -1,9 +1,10 @@
 # Performance testing of on-card operations
 
-General principles:
+### General principles:
 * Operations are performed over RAM-allocated arrays (unless specifically targeted to EEPROM)
 * Time measured on PC side - therefore communication costs also included. Can be mitigated either by enough repetitions of measured operation (so communication cost is negligible) or two runs with separate number of repetitions are used and subtracted for time computations
 * Allocation of new instance of measured algorithm is NOT included in measurement (as good practice is to pre-allocate all objects during applet's install time)
+
 ### What is measured  
 * Time necessary to execute separate method (e.g., AESKey.setKey()) [SINGLE_METHOD]
 * Time necessary to perform whole cryptographic operation (e.g., transmit X bytes of data to card, encrypt it by AES and send back) are performed. [FULL_OP]. 
