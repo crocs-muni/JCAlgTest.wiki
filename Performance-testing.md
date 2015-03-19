@@ -27,17 +27,20 @@
 * There is overhead associated with making call to measured method (e.g., calling update() once over 256B will take shorter then calling update() four times over 64B parts - common situation when computing MAC over data stored in different arrays). This overhead can significantly impact speed of whole operation. Graph figure is produced with varying number of method calls necessary to process given input data length (for this test, length is fixed at 256B). T_S.numRepeatSubOperation defines number of measured method invocations necessary to process this fixed amount of data. X-axis shows number of invocations. Y-axis show time required to process 256B (length of data for single operation is 256B / TEST_SETTINGS.numRepeatSubOperation). [MULTI_INVOC]
   * Example: MessageDigest.update() with 1-10 invocations TODO: graph
 
-## Key classes (AESKey, DESKey...)
+## Key classes 
+* AESKey, DESKey...
 * **Tested methods**: setKey(), getKey(), clearKey()
 * **Tests:** SINGLE_METHOD
 * **Result:** AMM, HIST
 
-## Cipher class (ALG_DES_CBC_NOPAD, ALG_RSA_PKCS1...)
+## Cipher class
+* ALG_DES_CBC_NOPAD, ALG_RSA_PKCS1...
 * **Tested methods**: init(), update(), doFinal()
 * **Tests:** SINGLE_METHOD, FULL_OP (encrypt packet with specified size)
 * **Result:** GDD256, GDD512
 
-## KeyPair class (ALG_RSA_CRT&LENGTH_RSA_1024...)
+## KeyPair class
+* ALG_RSA_CRT&LENGTH_RSA_1024...
 * **Tested methods**: genKeyPair(), getPublic(), getPrivate()
 * **Tests:** SINGLE_METHOD
 * **Result:** HIST
