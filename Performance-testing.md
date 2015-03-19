@@ -12,6 +12,7 @@
   * Test scenario 2: (longer packets - 128 to 256B?, key unchanged)
   * Test scenario 3: Test scenario 1 + key changed every call
   * Test scenario 4: Test scenario 2 + key changed every call
+  * Test scenario 5: Custom software implementation of AES / SHA-2 (test of bytecode algorithmic performance)
 
 * Some operations can be measured without additional preparation of target object (e.g., AESKey.setKey()). Target method call is then iterated on-card according to TEST_SETTINGS.numRepeatWholeOperation to suppress of significance of overhead (apdu transmission etc.) on measurement
 * Some operations requires some pre-processing (e.g., Cipher.update() requires init() with proper key etc.). This preparation is done in separate command and is not included into measurement.
