@@ -9,14 +9,16 @@
 * Time necessary to execute separate method (e.g., AESKey.setKey()) [SINGLE_METHOD]
 * Time necessary to perform whole cryptographic operation (e.g., transmit X bytes of data to card, encrypt it by AES and send back) are performed. [FULL_OP]. 
   * TODO: we need to specify testing scenarios - e.g., fixed key, key changed with every apdu...
-
-### Results produced    
-* Some operations are independent of input data length (e.g., AESKey.setKey()) - presented result is average, min and max value [AMM]. Alternatively, histogram of measured values is produced for operations with high deviations of values from average (e.g., KeyPair.genKeyPair() for RSA) [HIST]. 
-* Some operations are dependent on input data length (e.g., Cipher.doFinal()) - presented result is graph with X-axis being data length and Y being time required (on single operation) [GDD]. For operations with short underlying blocks (e.g., AES), data lengths tested are 0-256 bytes [GDD256], for operations with bigger underlying blocks 0-512B [GDD512].
-* Some operations can be measured without additional preparation of target object (e.g., AESKey.setKey()). Target method call is then iterated according to TEST_SETTINGS.numRepeatWholeOperation 
+* Some operations can be measured without additional preparation of target object (e.g., AESKey.setKey()). Target method call is then iterated on-card according to TEST_SETTINGS.numRepeatWholeOperation to suppress of significance of overhead (apdu transmission etc.) on measurement
 * Some operations requires some pre-processing (e.g., Cipher.update() requires init() with proper key etc.). This preparation is done in separate command and is not included into measurement.
-* There is overhead associated with making call to measured method (e.g., calling update() once over 256B will take shorter then calling update() four times over 64B parts - common situation when computing MAC over data stored in different arrays). This overhead can significantly impact speed of whole operation. Graph figure is produced with varying number of method calls necessary to process given input data length (for this test, length is fixed at 256B). TEST_SETTINGS.numRepeatSubOperation defines number of measured method invocations necessary to process this fixed amount of data. X-axis shows number of invocations. Y-axis show time required to process 256B (length of data for single operation is 256B / TEST_SETTINGS.numRepeatSubOperation). []
 
+### Results produced (for fixed combination of algorithm, key lengths...)   
+* Some operations are independent of input data length (e.g., AESKey.setKey()) - presented result is average, min and max value **[AMM]**. 
+  * Example: AESKey.setKey() takes AVG: 16ms, MIN: 15ms, MAX: 17ms (for given key length)
+* Alternatively, histogram of measured values is produced for operations with high deviations of values from the average (e.g., KeyPair.genKeyPair() for RSA) **[HIST]**. 
+  * Example: ALG_RSA - KeyPair.genKeyPair() AVG: 2000ms, MIN: 1200ms, MAX: 25000ms + histogram  ![](http://www.fi.muni.cz/~xsvenda/picts/ALG_RSA_CRT%20LENGTH_RSA_1024.png)
+* Some operations are dependent on input data length (e.g., Cipher.doFinal()) - presented result is graph with X-axis being data length and Y being time required (on single operation) **[GDD]**. For operations with short underlying blocks (e.g., AES), data lengths tested are 0-256 bytes **[GDD256]**, for operations with bigger underlying blocks 0-512B **[GDD512]**.
+* There is overhead associated with making call to measured method (e.g., calling update() once over 256B will take shorter then calling update() four times over 64B parts - common situation when computing MAC over data stored in different arrays). This overhead can significantly impact speed of whole operation. Graph figure is produced with varying number of method calls necessary to process given input data length (for this test, length is fixed at 256B). TEST_SETTINGS.numRepeatSubOperation defines number of measured method invocations necessary to process this fixed amount of data. X-axis shows number of invocations. Y-axis show time required to process 256B (length of data for single operation is 256B / TEST_SETTINGS.numRepeatSubOperation). []
 
 ## Key classes (AESKey, DESKey...)
 * **Tested methods**: setKey(), getKey(), clearKey() SINGLE_METHOD
