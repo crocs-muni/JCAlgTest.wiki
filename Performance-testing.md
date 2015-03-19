@@ -34,6 +34,12 @@
 
 ## Cipher class (ALG_DES_CBC_NOPAD, ALG_RSA_PKCS1...)
 * **Tested methods**: init(), update(), doFinal()
-* **Tests:** SINGLE_METHOD, FULL_OP
+* **Tests:** SINGLE_METHOD, FULL_OP (encrypt packet with specified size)
 * **Result:** GDD256, GDD512
 
+## KeyPair class (ALG_RSA_CRT&LENGTH_RSA_1024...)
+* **Tested methods**: genKeyPair(), getPublic(), getPrivate()
+* **Tests:** SINGLE_METHOD
+* **Result:** HIST
+
+TODO: add all remaining classes
