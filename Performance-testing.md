@@ -16,7 +16,7 @@
 * Some operations can be measured without additional preparation of target object (e.g., AESKey.setKey()). Target method call is then iterated on-card according to TEST_SETTINGS.numRepeatWholeOperation to suppress of significance of overhead (apdu transmission etc.) on measurement
 * Some operations requires some pre-processing (e.g., Cipher.update() requires init() with proper key etc.). This preparation is done in separate command and is not included into measurement.
 
-### Results produced 
+### Type of results produced 
 * Note: information below is always for fixed combination of algorithm, key length etc....
 * Some operations are independent of input data length (e.g., AESKey.setKey()) - presented result is average, min and max value **[AMM]**. 
   * Example (for given key length): AESKey.setKey() takes AVG: 16ms, MIN: 15ms, MAX: 17ms
