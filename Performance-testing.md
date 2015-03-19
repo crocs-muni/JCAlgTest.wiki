@@ -6,9 +6,13 @@
 * Allocation of new instance of measured algorithm is NOT included in measurement (as good practice is to pre-allocate all objects during applet's install time)
 
 ### What is measured  
-* Time necessary to execute separate method (e.g., AESKey.setKey()) [SINGLE_METHOD]
-* Time necessary to perform whole cryptographic operation (e.g., transmit X bytes of data to card, encrypt it by AES and send back) are performed. [FULL_OP]. 
-  * TODO: we need to specify testing scenarios - e.g., fixed key, key changed with every apdu...
+* Time necessary to execute separate method on given length of data (e.g., AESKey.setKey()) [SINGLE_METHOD]
+* Time necessary to perform whole logical cryptographic operation on-card (e.g., transmit X bytes of data to card, encrypt it by AES and transmit back result) [FULL_OP]. 
+  * Test scenario 1: (short packets - 5 to 32B?, key unchanged)
+  * Test scenario 2: (longer packets - 128 to 256B?, key unchanged)
+  * Test scenario 3: Test scenario 1 + key changed every call
+  * Test scenario 4: Test scenario 2 + key changed every call
+
 * Some operations can be measured without additional preparation of target object (e.g., AESKey.setKey()). Target method call is then iterated on-card according to TEST_SETTINGS.numRepeatWholeOperation to suppress of significance of overhead (apdu transmission etc.) on measurement
 * Some operations requires some pre-processing (e.g., Cipher.update() requires init() with proper key etc.). This preparation is done in separate command and is not included into measurement.
 
