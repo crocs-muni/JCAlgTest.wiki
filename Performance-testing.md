@@ -2,8 +2,8 @@
 
 ### Goals:
 * Provide precise measures of operations executed on-card (user can select card according to his performance needs)
-* Provide easy way how to upload measured performance profile to our server and get similarity metric to other profiles already in database
-* 
+* Provide easy way how to upload your measured performance profile to our server and get similarity metric to other profiles already in database (user can identify origin of his "blank" unknown card)
+* Track changes in time of underlying hardware for the same type of card
 
 ### General principles:
 * Operations are performed over RAM-allocated arrays (unless specifically targeted to EEPROM)
