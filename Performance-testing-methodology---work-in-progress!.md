@@ -22,6 +22,8 @@ Note: Some operations cannot be meaningfully measured without additional operati
 
 Note: We intentionally did not exclude outlayer measurements as it may contain interesting information regarding non-deterministic behaviour of a card
 
+![measurement overview](measurement_overview.png)
+
 Measurement procedure:
 - start/stop time measured on host
 - repetitions on host with same data (5x, NUM_REPEAT_WHOLE_MEASUREMENT, 10x NUM_REPEAT_WHOLE_MEASUREMENT_KEYPAIRGEN)
