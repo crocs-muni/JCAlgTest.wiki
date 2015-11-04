@@ -1,6 +1,9 @@
 ### Performance measurement  
-Goal: Measure time (ms) of selected operation running on card (e.g., AESKey.setKey()).
+**Goal:** Measure time (ms) of selected operation running on card (e.g., AESKey.setKey()).
 Problem: Selected operation cannot be measured directly (e.g., elapsed = timeEnd - timeStart) because of  missing on-card timer and protected environment of smart card (no possibility to time start and end of operation inside surrounding code). As a result, one can only measure overall time between send of input data that will trigger operation (PC/SC SCardTransmit() ) on host system. 
+
+1. test
+1. test2
 
 This measurement then includes time to:
 1. send input to card reader (PC/SC stack)
