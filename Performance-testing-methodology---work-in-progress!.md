@@ -3,14 +3,14 @@ Goal: Measure time (ms) of selected operation running on card (e.g., AESKey.setK
 Problem: Selected operation cannot be measured directly (e.g., elapsed = timeEnd - timeStart) because of  missing on-card timer and protected environment of smart card (no possibility to time start and end of operation inside surrounding code). As a result, one can only measure overall time between send of input data that will trigger operation (PC/SC SCardTransmit() ) on host system. 
 
 This measurement then includes time to:
-1. send input to card reader (PC/SC stack)
-2. transmit input data (T=1/T=0)
-3. dispatch command and select on-card method (process())
-4. execute code predecesing target operation 
-5. execute target operation 
-6. execute trailing code after target operation
-7. transmit response (status word, T=0/1)
-8. receive response (PC/SC stack)
+1. 1. send input to card reader (PC/SC stack)
+1. 2. transmit input data (T=1/T=0)
+1. 3. dispatch command and select on-card method (process())
+1. 4. execute code predecesing target operation 
+1. 5. execute target operation 
+1. 6. execute trailing code after target operation
+1. 7. transmit response (status word, T=0/1)
+1. 8. receive response (PC/SC stack)
 
 Additionally, target operation usually takes only small fraction of measurement with majority taken by operations we like to exclude from measurement (~one ms vs. ~tens of ms). Situation is additionally worsen by possible non-determistic time fluctuations on a host side. 
 
